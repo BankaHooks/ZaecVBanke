@@ -15,10 +15,10 @@ categories = {
 
 def categorize(file_path: pathlib.Path) -> str:
     cur_path = file_path.suffix.lower()
-    if cur_path in categories:
-        return categories[cur_path]
-    else:
-        return "Other"
+    for category, extensions in categories.items():
+        if cur_path in extensions:
+            return category
+    return "Other"
 
 for file_path in download_folder.iterdir():
     if file_path.is_file():

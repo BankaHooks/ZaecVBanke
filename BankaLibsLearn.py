@@ -6,7 +6,6 @@ import time
 # Program must constantly work
 
 username = os.environ.get('USERNAME') # Getting username
-files_list = [] # List of files to sort
 download_folder = pathlib.Path(f'C:\\Users\\{username}\\Downloads') # Getting path of download folder
 categories = {
     "Images" : (".bmp" , ".dib" , ".rle" , ".gif", ".tiff" , ".tif" , ".jpeg" , ".jfif" , ".jpg" , ".JPG" , ".jpe", ".png", ".webp", ".avif", ".heif", ".heic", ".raw", ".psd", ".svg", ".eps", ".ai", ".cdr"),
@@ -21,17 +20,27 @@ def categorize(file_path: pathlib.Path) -> str:
             return category
     return "Other"
 
-for file_path in download_folder.iterdir():
-    if file_path.is_file():
-        files_list.append(file_path)
+desktop = os.path.join(os.path.expanduser('~'), 'Desktop') #path to desktop
+images_folder = os.path.join(desktop, 'images') #path to folder Images
+documents_folder = os.path.join(desktop, 'documents') #path to folder Documents
+archives_folder = os.path.join(desktop, 'archives') #path to folder Archives
+os.makedirs(images_folder, exist_ok=True) #making Images folder
+os.makedirs(documents_folder, exist_ok=True) #making Documents folder
+os.makedirs(archives_folder, exist_ok=True) #making Archives folder
+
 
 starting_file_sorting = input('Insert path of the starting file')
 
 try:
     while True:
-        files_list_time_sorting = [file_path for file_path in download_folder.iterdir() if file_path.is_file() and os.path.getctime(file_path) < os.path.getctime(starting_file_sorting)]  # make list of sorted files by time
-        for files in files_list_time_sorting:
-            category = categorize(files)
+        files_list_time_sorting = [file_path for file_path in download_folder.iterdir() if file_path.is_file() and os.path.getctime(file_path) >= os.path.getctime(starting_file_sorting)]  # make list of sorted files by time
+        for file in files_list_time_sorting: #Iteration sorting files and checking theire type
+            if categorize(file) == 'Images': 
+                shutil.move(file, images_folder)
+            elif categorize(file) == 'Documents':
+                shutil.move(file, documents_folder)
+            elif categorize(file) == 'Archives':
+                shutil.move(file, archives_folder)
         time.sleep(0.5)
 except KeyboardInterrupt:
     print("\nCancelling...")

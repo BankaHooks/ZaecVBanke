@@ -5,13 +5,16 @@ import pathlib
 # Program must constantly work
 
 username = os.environ.get('USERNAME') # Getting username
-
-download_folder = pathlib.Path(f'C:\\Users\\{username}\\Downloads') # Getting path of download folder
-
 files_list = [] # List of files to sort
+download_folder = pathlib.Path(f'C:\\Users\\{username}\\Downloads') # Getting path of download folder
+categories = {
+    "Images" : [".bmp" , ".dib" , ".rle" , ".gif", ".tiff" , ".tif" , ".jpeg" , ".jfif" , ".jpg" , ".JPG" , ".jpe", ".png", ".webp", ".avif", ".heif", ".heic", ".raw", ".psd", ".svg", ".eps", ".ai", ".cdr"],
+    "Documents" : [".txt" , ".doc" , ".docx" , ".odt" , ".rtf" , ".xlsx" , ".ods" , ".pptx" , ".odp", ".pdf", ".xml" , ".log"],
+    "Archives" : [".zip" , ".rar" , ".exe" , ".com" , ".bat" , ".tar" , ".tar.gz"],
+}
+
 
 for file_path in download_folder.iterdir():
     if file_path.is_file():
         files_list.append(file_path)
 
-#I Love You

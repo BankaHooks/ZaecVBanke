@@ -29,7 +29,7 @@ os.makedirs(documents_folder, exist_ok=True) #making Documents folder
 os.makedirs(archives_folder, exist_ok=True) #making Archives folder
 
 
-starting_file_sorting = input('Insert path of the starting file')
+starting_file_sorting = input('Insert path of the starting file (C:\\Users\\{username}\\Downloads\\{file_name.format})')
 
 try:
     while True:

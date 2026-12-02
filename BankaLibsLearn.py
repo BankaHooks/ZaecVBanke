@@ -1,6 +1,7 @@
 import shutil
 import os
 import pathlib
+import time
 
 # Program must constantly work
 
@@ -31,5 +32,6 @@ try:
         files_list_time_sorting = [file_path for file_path in download_folder.iterdir() if file_path.is_file() and os.path.getctime(file_path) < os.path.getctime(starting_file_sorting)]  # make list of sorted files by time
         for files in files_list_time_sorting:
             category = categorize(files)
+        time.sleep(0.5)
 except KeyboardInterrupt:
     print("\nCancelling...")

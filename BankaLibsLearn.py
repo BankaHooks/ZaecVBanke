@@ -12,6 +12,9 @@ categories = {
     "Documents" : (".txt" , ".doc" , ".docx" , ".odt" , ".rtf" , ".xlsx" , ".ods" , ".pptx" , ".odp", ".pdf", ".xml" , ".log"),
     "Archives" : (".zip" , ".rar" , ".exe" , ".com" , ".bat" , ".tar"),
 }
+images_folder = "Images"
+documents_folder = "Documents"
+archives_folder = "Archives"
 
 def categorize(file_path: pathlib.Path) -> str:
     cur_path = file_path.suffix.lower()
@@ -27,3 +30,7 @@ for file_path in download_folder.iterdir():
 starting_file_sorting = input('Insert path of the starting file')
 
 files_list_time_sorting = [file_path for file_path in download_folder.iterdir() if file_path.is_file() and os.path.getctime(file_path) < os.path.getctime(starting_file_sorting)] #make list of sorted files by time
+
+while True:
+    for files in files_list_time_sorting:
+        categorize(files)

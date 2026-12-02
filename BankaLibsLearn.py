@@ -4,9 +4,6 @@ from pathlib import Path
 
 # Program must constantly work
 
-User_name = input("Enter your username: ")
-
-
 download_folder = Path("C:\Users\Banka\Downloads")
 
 files_list = []

@@ -24,3 +24,6 @@ for file_path in download_folder.iterdir():
     if file_path.is_file():
         files_list.append(file_path)
 
+starting_file_sorting = input('Insert path of the starting file')
+
+files_list_time_sorting = [file_path for file_path in download_folder.iterdir() if file_path.is_file() and os.path.getctime(file_path) < os.path.getctime(starting_file_sorting)] #make list of sorted files by time

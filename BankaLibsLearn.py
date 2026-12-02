@@ -33,4 +33,4 @@ files_list_time_sorting = [file_path for file_path in download_folder.iterdir() 
 
 while True:
     for files in files_list_time_sorting:
-        categorize(files)
+        category = categorize(files)

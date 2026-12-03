@@ -3,15 +3,18 @@ import os
 import pathlib
 import time
 
-# Program must constantly work
-
-username = os.environ.get('USERNAME') # Getting username
-download_folder = pathlib.Path(f'C:\\Users\\{username}\\Downloads') # Getting path of download folder
 categories = {
     "Images" : (".bmp" , ".dib" , ".rle" , ".gif", ".tiff" , ".tif" , ".jpeg" , ".jfif" , ".jpg" , ".JPG" , ".jpe", ".png", ".webp", ".avif", ".heif", ".heic", ".raw", ".psd", ".svg", ".eps", ".ai", ".cdr"),
     "Documents" : (".txt" , ".doc" , ".docx" , ".odt" , ".rtf" , ".xlsx" , ".ods" , ".pptx" , ".odp", ".pdf", ".xml" , ".log"),
     "Archives" : (".zip" , ".rar" , ".exe" , ".com" , ".bat" , ".tar"),
 }
+
+try:
+    username = os.environ.get('USERNAME') # Getting username
+    download_folder = pathlib.Path(f'C:\\Users\\{username}\\Downloads') # Getting path of download folder
+except OSError:
+    print("Error of finding Downloads folder")
+
 
 def categorize(file_path: pathlib.Path) -> str:
     cur_path = file_path.suffix.lower()
@@ -20,16 +23,18 @@ def categorize(file_path: pathlib.Path) -> str:
             return category
     return "Other"
 
-desktop = os.path.join(os.path.expanduser('~'), 'Desktop') #path to desktop
-images_folder = os.path.join(desktop, 'images') #path to folder Images
-documents_folder = os.path.join(desktop, 'documents') #path to folder Documents
-archives_folder = os.path.join(desktop, 'archives') #path to folder Archives
-os.makedirs(images_folder, exist_ok=True) #making Images folder
-os.makedirs(documents_folder, exist_ok=True) #making Documents folder
-os.makedirs(archives_folder, exist_ok=True) #making Archives folder
+try:
+    desktop = os.path.join(os.path.expanduser('~'), 'Desktop') #path to desktop
+    images_folder : str = os.path.join(desktop, 'images') #path to folder Images
+    documents_folder : str = os.path.join(desktop, 'documents') #path to folder Documents
+    archives_folder : str = os.path.join(desktop, 'archives') #path to folder Archives
+    os.makedirs(images_folder, exist_ok=True) #making Images folder
+    os.makedirs(documents_folder, exist_ok=True) #making Documents folder
+    os.makedirs(archives_folder, exist_ok=True) #making Archives folder
+except OSError:
+    print("Error of creating folders")
 
-
-starting_file_sorting = input('Insert path of the starting file (C:\\Users\\{username}\\Downloads\\{file_name.format})')
+starting_file_sorting = input('Insert path of the starting file (C:\\Users\\{username}\\Downloads\\{file_name.format}): ')
 
 try:
     while True:
@@ -41,6 +46,6 @@ try:
                 shutil.move(file, documents_folder)
             elif categorize(file) == 'Archives':
                 shutil.move(file, archives_folder)
-        time.sleep(0.5)
+        time.sleep(0.35)
 except KeyboardInterrupt:
     print("\nCancelling...")

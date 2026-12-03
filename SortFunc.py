@@ -40,12 +40,14 @@ try:
     while True:
         files_list_time_sorting = [file_path for file_path in download_folder.iterdir() if file_path.is_file() and os.path.getctime(file_path) >= os.path.getctime(starting_file_sorting)]  # make list of sorted files by time
         for file in files_list_time_sorting: #Iteration sorting files and checking theire type
-            if categorize(file) == 'Images': 
+            if categorize(file) == 'Images' and images_folder != None:
                 shutil.move(file, images_folder)
-            elif categorize(file) == 'Documents':
+            elif categorize(file) == 'Documents' and documents_folder != None: 
                 shutil.move(file, documents_folder)
-            elif categorize(file) == 'Archives':
+            elif categorize(file) == 'Archives' and archives_folder != None:
                 shutil.move(file, archives_folder)
+            else:
+                print("Error of categorizing file")
         time.sleep(0.35)
 except KeyboardInterrupt:
     print("\nCancelling...")

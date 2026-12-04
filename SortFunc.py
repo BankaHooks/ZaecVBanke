@@ -40,7 +40,7 @@ try:
     while True:
         files_list_time_sorting = [file_path for file_path in download_folder.iterdir() if file_path.is_file() and os.path.getctime(file_path) >= os.path.getctime(starting_file_sorting)]  # make list of sorted files by time
         for file in files_list_time_sorting: #Iteration sorting files and checking theire type
-            if categorize(file) == 'Images' and images_folder != None:
+            if categorize(file) == 'Images' and images_folder != None: # - Check if images_folder created
                 shutil.move(file, images_folder)
             elif categorize(file) == 'Documents' and documents_folder != None: 
                 shutil.move(file, documents_folder)

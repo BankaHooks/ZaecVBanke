@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import filedialog
-import SortFunc.py as sort
+#import SortFunc as sort
 
 
 def choose_file() -> str:
